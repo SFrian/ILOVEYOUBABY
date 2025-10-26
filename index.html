@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You, My Love</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load a romantic font (Caveat) from Google Fonts --><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define a custom font family for the elegant/sweet look */
+        .font-handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Initial message styling and transition setup */
+        #initial-message {
+            transition: opacity 3s ease-in-out;
+            opacity: 1; /* Start visible */
+        }
+
+        /* Letter styling and transition setup */
+        #apology-letter {
+            opacity: 0; /* Start hidden */
+            transition: opacity 4s ease-in-out;
+            display: none; /* Keep it invisible until it's time to start fading in */
+        }
+
+        /* Heart Animation Styles */
+        .heart {
+            position: absolute;
+            bottom: -20px; /* Start below the screen */
+            left: calc(50% - 10px); /* Center initially */
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: rgba(255, 0, 100, 0.7); /* Pinkish red with some transparency */
+            animation: floatUp 8s ease-out forwards;
+            pointer-events: none; /* Make hearts unclickable */
+            opacity: 0; /* Start hidden */
+            z-index: 0; /* Behind content */
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translate(-50%, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--randX)), -100vh) rotate(var(--randR)); /* Random X and Rotation */
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pink-50 min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Language Selector --><div class="absolute top-4 right-4 z-10">
+        <select id="language-selector" class="p-2 rounded-md bg-white border border-rose-300 text-rose-700 shadow-md">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="id">Bahasa Indonesia</option>
+        </select>
+    </div>
+
+    <!-- Main Container --><div id="container" class="max-w-xl w-full text-center relative z-10"> <!-- Z-index to keep content above hearts --><!-- 1. Initial Message: "I LOVE YOU" --><div id="initial-message" class="text-6xl sm:text-7xl md:text-8xl text-rose-600 font-bold tracking-wider">
+            I LOVE YOU
+        </div>
+
+        <!-- 2. Apology Letter --><div id="apology-letter" class="bg-white p-8 sm:p-10 rounded-xl shadow-2xl border-t-8 border-rose-500 text-gray-800 text-left">
+            <p class="font-handwritten text-4xl mb-6 text-rose-700" id="dear-my-love">Dear My love,</p>
+
+            <p class="mb-4 text-lg leading-relaxed" id="line1">
+                I just want to say how truly sorry I am. I know I made mistakes that hurt you, and I wish I could take them back.
+            </p>
+
+            <p class="mb-4 text-lg leading-relaxed" id="line2">
+                You mean so much to me — more than words can ever say — and it hurts knowing I caused you pain.
+            </p>
+
+            <p class="mb-6 text-lg leading-relaxed" id="line3">
+                Please forgive me, not because I deserve it, but because my heart is yours and I can’t stand being the reason you’re sad.
+            </p>
+
+            <p class="mb-8 text-lg leading-relaxed font-semibold text-rose-600" id="line4">
+                I promise to learn from this and to love you better each day. You’re my everything, and I never want to lose you.
+            </p>
+
+            <p class="text-lg pt-4 border-t border-rose-200" id="with-all-my-heart">
+                With all my heart,
+            </p>
+            <p class="text-xl font-bold text-rose-700" id="your-hubby">
+                YOUR HUBBY
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                initialMessage: "I LOVE YOU",
+                dearMyLove: "Dear My love,",
+                line1: "I just want to say how truly sorry I am. I know I made mistakes that hurt you, and I wish I could take them back.",
+                line2: "You mean so much to me — more than words can ever say — and it hurts knowing I caused you pain.",
+                line3: "Please forgive me, not because I deserve it, but because my heart is yours and I can’t stand being the reason you’re sad.",
+                line4: "I promise to learn from this and to love you better each day. You’re my everything, and I never want to lose you.",
+                withAllMyHeart: "With all my heart,",
+                yourHubby: "YOUR HUBBY"
+            },
+            es: {
+                initialMessage: "TE AMO",
+                dearMyLove: "Querida Mi amor,",
+                line1: "Solo quiero decir lo mucho que lo siento. Sé que cometí errores que te hirieron y ojalá pudiera retractarme.",
+                line2: "Tú significas mucho para mí — más de lo que las palabras pueden expresar — y me duele saber que te causé dolor.",
+                line3: "Por favor, perdóname, no porque lo merezca, sino porque mi corazón es tuyo y no soporto ser la razón de tu tristeza.",
+                line4: "Prometo aprender de esto y amarte mejor cada día. Eres mi todo, y nunca quiero perderte.",
+                withAllMyHeart: "Con todo mi corazón,",
+                yourHubby: "TU ESPOSO"
+            },
+            fr: {
+                initialMessage: "JE T'AIME",
+                dearMyLove: "Chère Mon amour,",
+                line1: "Je veux juste dire à quel point je suis vraiment désolé. Je sais que j'ai commis des erreurs qui t'ont blessée, et j'aimerais pouvoir les annuler.",
+                line2: "Tu comptes tellement pour moi — plus que les mots ne peuvent le dire — et ça me fait mal de savoir que je t'ai causé de la peine.",
+                line3: "S'il te plaît, pardonne-moi, non pas parce que je le mérite, mais parce que mon cœur est le tien et que je ne supporte pas d'être la raison de ta tristesse.",
+                line4: "Je promets d'apprendre de cela et de t'aimer mieux chaque jour. Tu es tout pour moi, et je ne veux jamais te perdre.",
+                withAllMyHeart: "De tout mon cœur,",
+                yourHubby: "TON MARI"
+            },
+            id: {
+                initialMessage: "AKU CINTA KAMU",
+                dearMyLove: "Sayangku, Cintaku,",
+                line1: "Aku hanya ingin mengatakan betapa menyesalnya aku. Aku tahu aku membuat kesalahan yang menyakitimu, dan aku berharap aku bisa menariknya kembali.",
+                line2: "Kamu sangat berarti bagiku — lebih dari yang bisa diungkapkan kata-kata — dan menyakitkan mengetahui aku menyebabkanmu terluka.",
+                line3: "Maafkan aku, bukan karena aku pantas mendapatkannya, tetapi karena hatiku adalah milikmu dan aku tidak tahan menjadi alasan kamu sedih.",
+                line4: "Aku berjanji akan belajar dari ini dan mencintaimu lebih baik setiap hari. Kamu segalanya bagiku, dan aku tidak pernah ingin kehilanganmu.",
+                withAllMyHeart: "Dengan sepenuh hatiku,",
+                yourHubby: "SUAMIMU"
+            }
+        };
+
+        const initialMessageEl = document.getElementById('initial-message');
+        const apologyLetterEl = document.getElementById('apology-letter');
+        const languageSelector = document.getElementById('language-selector');
+
+        function applyTranslation(lang) {
+            const t = translations[lang];
+            initialMessageEl.textContent = t.initialMessage;
+            document.getElementById('dear-my-love').textContent = t.dearMyLove;
+            document.getElementById('line1').textContent = t.line1;
+            document.getElementById('line2').textContent = t.line2;
+            document.getElementById('line3').textContent = t.line3;
+            document.getElementById('line4').textContent = t.line4;
+            document.getElementById('with-all-my-heart').textContent = t.withAllMyHeart;
+            document.getElementById('your-hubby').textContent = t.yourHubby;
+        }
+
+        // --- Heart Animation Functions ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; // Unicode heart symbol
+            heart.style.left = `${Math.random() * 100}%`; // Random horizontal position
+            heart.style.animationDelay = `${Math.random() * 2}s`; // Stagger animation start
+            heart.style.setProperty('--randX', `${(Math.random() - 0.5) * 200}px`); // Random horizontal drift
+            heart.style.setProperty('--randR', `${(Math.random() - 0.5) * 40}deg`); // Random rotation
+            document.body.appendChild(heart);
+
+            // Remove heart after animation to prevent DOM clutter
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+
+        function startHeartAnimation() {
+            // Generate a new heart every 0.5 to 1.5 seconds
+            setInterval(createHeart, Math.random() * 1000 + 500);
+        }
+
+        // --- Main execution on DOMContentLoaded ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply default translation on load
+            applyTranslation(languageSelector.value);
+
+            // Start heart animation
+            startHeartAnimation();
+
+            // Handle language change
+            languageSelector.addEventListener('change', (event) => {
+                applyTranslation(event.target.value);
+            });
+
+            // --- Fading sequence ---
+            setTimeout(() => {
+                initialMessageEl.style.opacity = '0';
+
+                setTimeout(() => {
+                    initialMessageEl.style.display = 'none';
+                    apologyLetterEl.style.display = 'block';
+
+                    setTimeout(() => {
+                        apologyLetterEl.style.opacity = '1';
+                    }, 50);
+                }, 3000);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
